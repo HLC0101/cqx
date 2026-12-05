@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Event Tickets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5f7;--card:#ffffff;--tx:#16181d;--mu:#6f7280;--bd:#e4e6eb;--ac:#3b5bdb;--ac2:#7048e8;--ok:#2b8a3e;--no:#e03131;--okbg:#e7f5ea;--nobg:#fdecec;--warn:#e8890c;--shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.08);--shadow-lg:0 12px 40px rgba(16,24,40,.18);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1014;--card:#181a20;--tx:#f1f2f5;--mu:#9a9dab;--bd:#2c2f38;--ac:#748ffc;--ac2:#9775fa;--ok:#69db7c;--no:#ff8787;--okbg:#152a1a;--nobg:#3a1717;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.45);--shadow-lg:0 12px 40px rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1014;--card:#181a20;--tx:#f1f2f5;--mu:#9a9dab;--bd:#2c2f38;--ac:#748ffc;--ac2:#9775fa;--ok:#69db7c;--no:#ff8787;--okbg:#152a1a;--nobg:#3a1717;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.45);--shadow-lg:0 12px 40px rgba(0,0,0,.6);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(1200px 500px at 50% -10%,rgba(59,91,219,.10),transparent 60%),var(--bg);color:var(--tx);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px;max-width:560px;margin:0 auto;-webkit-font-smoothing:antialiased}
+
+/* ===== Header ===== */
+header{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:var(--shadow);flex-shrink:0}
+h1{font-size:21px;margin:0;font-weight:800;letter-spacing:-.02em}
+#who{font-size:13px;font-weight:600;color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent);padding:3px 10px;border-radius:99px;display:inline-block;margin-top:2px}
+
+/* ===== Tabs ===== */
+.tabs{display:flex;gap:4px;margin-bottom:16px;background:var(--card);border:1px solid var(--bd);padding:4px;border-radius:14px;box-shadow:var(--shadow);position:sticky;top:10px;z-index:4;backdrop-filter:blur(10px)}
+.tabs button{flex:1;border:none;background:transparent;border-radius:10px;padding:9px 6px;font-weight:600;font-size:14px;color:var(--mu);transition:all .18s ease}
+.tabs button:hover{color:var(--tx)}
+button.on,button.pri{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff !important;box-shadow:0 4px 14px rgba(59,91,219,.35)}
+
+/* ===== Forms ===== */
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--bd);border-radius:11px;padding:10px 14px;cursor:pointer;font-weight:600;transition:transform .12s ease,box-shadow .18s ease,background .18s ease}
+button:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+button:active{transform:translateY(0)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+input,textarea,select{width:100%;background:var(--card);border:1px solid var(--bd);border-radius:11px;padding:11px 13px;margin:4px 0 10px;transition:border .15s ease,box-shadow .15s ease}
+input:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 18%,transparent);outline:none}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mu) 50%),linear-gradient(135deg,var(--mu) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+
+/* ===== Cards ===== */
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.mu{color:var(--mu);font-size:14px}
+video{width:100%;border-radius:14px;background:#000;aspect-ratio:1/1;object-fit:cover;box-shadow:var(--shadow)}
+
+/* ===== Join screen ===== */
+.join-hero{text-align:center;padding:30px 18px}
+.join-hero .key{font-size:46px}
+.join-hero h2{margin:10px 0 4px;font-size:20px;font-weight:800}
+.join-hero p{margin:0 0 14px}
+#jcode{text-align:center;letter-spacing:.25em;font-size:20px;font-weight:800;text-transform:uppercase}
+
+/* ===== Scan result ===== */
+#res{border-radius:16px;padding:20px;text-align:center;margin:14px 0;font-size:23px;font-weight:800;letter-spacing:-.01em;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:all .25s ease;border:1.5px solid transparent}
+#res small{display:block;font-size:15px;font-weight:500;margin-top:3px;opacity:.85}
+#res.ok{background:var(--okbg);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 35%,transparent);animation:pop .3s ease}
+#res.no{background:var(--nobg);color:var(--no);border-color:color-mix(in srgb,var(--no) 35%,transparent);animation:shake .35s ease}
+#res.wait{background:var(--card);color:var(--mu);border:1.5px dashed var(--bd);animation:pulse 2.2s ease-in-out infinite}
+#res.na{background:#fff8ec;color:var(--warn);border:2px solid var(--warn)}
+@keyframes pop{0%{transform:scale(.94)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.65}}
+
+/* ===== Ticket list ===== */
+.row{display:flex;align-items:center;gap:10px;padding:11px 8px;border-top:1px solid var(--bd)}
+.row:first-child{border-top:0}
+.row.v{background:var(--okbg);border:1px solid color-mix(in srgb,var(--ok) 25%,transparent);border-left:4px solid var(--ok);padding-left:12px;border-radius:12px;margin:6px 0}
+.row.u{background:var(--nobg);border:1px solid color-mix(in srgb,var(--no) 22%,transparent);border-left:4px solid var(--no);padding-left:12px;border-radius:12px;margin:6px 0}
+#tk-st{margin:0 0 12px;padding:7px;border-radius:10px;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+#tk-st.v{background:linear-gradient(135deg,#2b8a3e,#40c057)}
+#tk-st.u{background:linear-gradient(135deg,#c92a2a,#fa5252)}
+.row .n{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
+.row .n .sub{font-weight:400}
+.row .n .code{font-family:ui-monospace,monospace;font-weight:800;letter-spacing:.12em;font-size:17px;color:var(--ac)}
+.tag{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--okbg);color:var(--ok);letter-spacing:.03em;white-space:nowrap}
+.tag.u{background:var(--nobg);color:var(--no)}
+.row button{padding:7px 12px;font-size:13.5px;border-radius:9px}
+.stats{display:flex;gap:10px;margin-bottom:14px}
+.stats div{flex:1;text-align:center;padding:14px 10px;border:1px solid var(--bd);border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+.stats b{display:block;font-size:26px;font-weight:800;background:linear-gradient(135deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{font-size:12.5px;font-weight:600}
+
+/* ===== Modal / ticket ===== */
+#modal{display:none;position:fixed;inset:0;background:rgba(10,12,20,.55);backdrop-filter:blur(6px);align-items:flex-end;justify-content:center;padding:16px;z-index:5;animation:fade .2s ease}
+#modal.show{display:flex}
+@media(min-width:480px){#modal.show{align-items:center}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+#modal>div{width:100%;max-width:360px;animation:slideUp .28s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+#tk{background:#fff;color:#111;border-radius:20px;padding:22px;width:100%;text-align:center;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+#tk::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+#tk .qr{width:100%;max-width:250px;margin:12px auto;background:#fff;padding:10px;border-radius:14px;border:1px dashed #d0d0d0}
+#tk .qr svg{width:100%;height:auto;display:block}
+#tk h2{margin:0;font-size:21px;font-weight:800;letter-spacing:-.01em}
+#tk p{margin:3px 0;color:#555;font-weight:500}
+#tk code{font-size:12.5px;color:#888;letter-spacing:.08em}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btns button{flex:1 1 40%}
+.sub{font-size:13px;color:var(--mu)}
+.lg{padding:9px 0;border-top:1px solid var(--bd);font-size:14px}.lg:first-child{border-top:0}
+button.del{color:var(--no);border-color:color-mix(in srgb,var(--no) 35%,transparent)}
+.hide{display:none!important}
+
+/* ===== No access ===== */
+#noacc{text-align:center;padding:56px 0}
+#noacc img{width:96px;height:96px;border-radius:50%;box-shadow:var(--shadow);border:3px solid var(--card)}
+@media print{body>*:not(#modal){display:none!important}#modal{position:static;background:none;display:block;backdrop-filter:none}#modal button{display:none}}
+</style><base target="_blank">
+</head>
+<body>
+<header>
+  <div class="logo">🎟️</div>
+  <div style="flex:1;min-width:0">
+    <h1>Event Tickets</h1>
+    <div id="who" style="margin-bottom:0"></div>
+  </div>
+</header>
+<div class="tabs" id="tabs"></div>
+<div id="noacc" class="hide" style="text-align:center;padding:48px 0"><img id="ava" alt="" style="width:96px;height:96px;border-radius:50%"><div id="ava-n" class="mu" style="margin-top:8px"></div></div>
+
+<section id="v-join" class="hide">
+  <div class="card join-hero">
+    <img id="j-ava" class="hide" alt="" style="width:76px;height:76px;border-radius:50%;margin:0 auto 6px;display:block;box-shadow:var(--shadow);border:3px solid var(--card)">
+    <div class="key">🔑</div>
+    <h2 id="j-hi">Join with a code</h2>
+    <p class="mu">Ask your leader for an access code and enter it below.</p>
+    <input id="jname" placeholder="Your name" class="hide" autocomplete="name">
+    <input id="jcode" placeholder="X7KQ2M" autocapitalize="characters" autocomplete="off">
+    <button id="jn" class="pri" style="width:100%">Join</button>
+    <p class="mu" id="jnmsg" style="margin:10px 0 0;min-height:20px"></p>
+  </div>
+</section>
+
+<section id="v-scan" class="hide">
+  <video id="vid" playsinline muted></video>
+  <div id="res" class="wait">Point the camera at a ticket QR<small>or type the ticket code below</small></div>
+  <div style="display:flex;gap:8px"><input id="manual" placeholder="Ticket code" autocapitalize="characters" style="margin:0"><button id="go" class="pri">Check</button></div>
+  <p class="mu" id="camnote"></p>
+</section>
+
+<section id="v-list" class="hide">
+  <div class="stats"><div><b id="s-total">0</b><span class="mu" id="lbl-t">Tickets</span></div><div><b id="s-in">0</b><span class="mu">Checked in</span></div></div>
+  <div class="card">
+    <input id="ev" placeholder="Event name">
+    <input id="nm" placeholder="Guest name">
+    <input id="em" type="email" placeholder="Gmail">
+    <input id="ph" type="tel" placeholder="Phone number with country code, e.g. +15551234567">
+    <button id="mk" class="pri" style="width:100%">Create ticket</button> <span id="mkmsg" class="mu"></span>
+  </div>
+  <div class="card" id="list"></div>
+</section>
+
+<section id="v-team" class="hide">
+  <div class="card" id="codes-card">
+    <p class="mu" style="margin-top:0">Create an access code and share it. Anyone who enters it joins with that role. Each use is consumed when someone joins.</p>
+    <select id="crole">
+      <option value="2">Admin — create &amp; manage tickets</option>
+      <option value="1">Supervisor — full access + scanning</option>
+    </select>
+    <input id="cuses" type="number" min="1" max="500" value="10">
+    <button id="mkcode" class="pri" style="width:100%">Generate code</button>
+    <div id="codes" style="margin-top:10px"></div>
+  </div>
+  <div class="card hide" id="leaders-card">
+    <p class="mu" style="margin-top:0"><b style="color:var(--tx)">Leaders</b> can generate access codes:</p>
+    <div style="display:flex;gap:8px"><input id="lead-em" type="email" placeholder="leader@gmail.com" style="margin:0;flex:1"><button id="lead-add">Add</button></div>
+    <div id="leaders" style="margin-top:10px"></div>
+  </div>
+  <div class="card">
+    <p class="mu" style="margin-top:0">Or give a role directly — find a person by name:</p>
+    <input id="q" placeholder="Search name">
+    <div id="found"></div>
+  </div>
+  <div class="card" id="team"></div>
+</section>
+
+<section id="v-logs" class="hide"><div class="card" id="logs"></div></section>
+
+<div id="modal"><div style="width:100%;max-width:360px">
+  <div id="tk"><div id="tk-st"></div><h2 id="tk-ev"></h2><p id="tk-name"></p><div class="qr" id="tk-qr"></div><code id="tk-id"></code></div>
+  <div class="btns"><button id="b-wa">WhatsApp</button><button id="b-sms">SMS</button><button id="b-em">Email</button><button id="b-img">Share image</button><button id="pr">Print / PDF</button><button id="cl">Close</button></div>
+  <div class="mu" id="sendmsg" style="color:#fff;margin-top:6px"></div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const RN=["No role","Supervisor","Admin"];
+let db=null,user=null,me={id:null,name:""},owner=false,roles={},invites={},leaders={},codes={},tickets=[],logs=[],allLogs=[],names={},stream=null,busy=false,lastCode="",lastAt=0,cur="",ct=null;
+const myRole=()=>{
+  if(owner)return 1;
+  if(me.id&&roles[me.id]&&roles[me.id].role)return roles[me.id].role;
+  const e=(me.email||"").toLowerCase();
+  if(e&&invites[e]&&invites[e].role)return invites[e].role;
+  if(!window.claude&&me.id&&invites[me.id]&&invites[me.id].role)return invites[me.id].role;
+  if(e&&leaders[e])return 1;
+  return 0;
+};
+const isCoder=()=>owner||!!((me.email||"").toLowerCase()&&leaders[(me.email||"").toLowerCase()]);
+const T=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
+function newId(){const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",b=new Uint8Array(10);crypto.getRandomValues(b);return Array.from(b,x=>a[x%a.length]).join("")}
+function show(kind,title,sub){const r=$("#res");r.className=kind;r.textContent=title;if(sub)r.appendChild(T("small",sub))}
+function openUrl(u){const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}
+const who=id=>id==="owner"?"Owner":(names[id]||(String(id).includes("@")?id:"…"));
+async function nm(ids){
+  const need=[...new Set(ids)].filter(i=>i&&i!=="owner"&&!String(i).includes("@")&&!(i in names));
+  if(!need.length||!user)return;
+  try{const ps=await user.profiles(need);for(const p of ps)names[p.id]=p.name||"Someone"}catch(e){}
+  need.forEach(i=>{if(!(i in names))names[i]="Someone"});renderAll();
+}
+function log(type,o){const at=Date.now();return db.collection("logs").doc(at+"x"+newId().slice(0,4)).set({at,type,by:me.id||"owner",...o}).catch(()=>{})}
+
+async function init(){
+  try{
+    if(window.claude){db=await claude.use("db");user=await claude.use("user");}
+    else{db=__localDB();user=__localUser;}
+    owner=!!(await user.isOwner());me=await user.me();
+  }catch(e){db=null}
+  if(!db||!user){$("#noacc").textContent="Database not available. Open this page signed in to Claude.";$("#noacc").classList.remove("hide");return}
+  db.collection("roles").onSnapshot(s=>{roles={};s.docs.forEach(d=>{const x=d.data();if(x&&x.role)roles[d.id]=x});renderAll();nm(Object.keys(roles))},()=>{});
+  db.collection("invites").onSnapshot(s=>{invites={};s.docs.forEach(d=>{const x=d.data();if(x&&x.role)invites[d.id]=x});renderAll()},()=>{});
+  db.collection("leaders").onSnapshot(s=>{leaders={};s.docs.forEach(d=>{const x=d.data();if(x&&x.email)leaders[d.id]=x});renderAll()},()=>{});
+  db.collection("codes").onSnapshot(s=>{codes={};s.docs.forEach(d=>{const x=d.data();if(x&&x.code)codes[d.id]=x});renderAll()},()=>{});
+  db.collection("tickets").onSnapshot(s=>{tickets=s.docs.map(d=>d.data()).filter(x=>x&&x.name&&x.id).sort((a,b)=>(a.created||0)-(b.created||0));renderAll()},()=>{});
+  db.collection("logs").onSnapshot(s=>{allLogs=s.docs.map(d=>d.data()).filter(x=>x&&x.at).sort((a,b)=>b.at-a.at);logs=allLogs.slice(0,200);renderAll();nm(allLogs.flatMap(l=>[l.by,l.target]))},()=>{});
+  renderAll();
+}
+
+function allowed(){const r=myRole();return r===1?["scan","list","team","logs"]:r===2?["list"]:[]}
+const LBL={scan:"Scan",list:"Tickets",team:"Team",logs:"Logs"};
+function go(w){
+  cur=w;
+  for(const k in LBL)$("#v-"+k).classList.toggle("hide",k!==w);
+  [...$("#tabs").children].forEach(b=>b.classList.toggle("on",b.dataset.k===w));
+  if(w==="scan")startCam();else stopCam();
+}
+function renderAll(){
+  const r=myRole(),al=allowed();
+  $("#who").textContent=r?(me.name||"You")+" · "+RN[r]:"";
+  if(!al.length){
+    const tb=$("#tabs");tb.textContent="";
+    for(const k in LBL)$("#v-"+k).classList.add("hide");
+    stopCam();cur="";
+    $("#v-join").classList.remove("hide");
+    if(!window.claude&&!me.name)$("#jname").classList.remove("hide");else $("#jname").classList.add("hide");
+    if(me.avatarUrl){$("#j-ava").src=me.avatarUrl;$("#j-ava").classList.remove("hide");$("#j-hi").textContent="Hi "+(me.name||"there")+"!"}
+    return;
+  }
+  $("#v-join").classList.add("hide");
+  const tb=$("#tabs");tb.textContent="";
+  al.forEach(k=>{const b=T("button",LBL[k]);b.dataset.k=k;b.onclick=()=>go(k);tb.append(b)});
+  if(!al.includes(cur)){for(const k in LBL)$("#v-"+k).classList.add("hide");stopCam();cur="";if(al.length)go(al[0]);return}
+  go(cur);
+  renderList();renderTeam();renderLogs();
+}
+
+/* ===== Join with code ===== */
+$("#jn").onclick=async()=>{
+  const code=$("#jcode").value.trim().toUpperCase();
+  if(!code||busy)return;
+  busy=true;$("#jnmsg").textContent="Checking…";
+  try{
+    const ref=db.collection("codes").doc(code);
+    const s=await ref.get();const d=s.exists?s.data():null;
+    if(!d||!d.role){$("#jnmsg").textContent="❌ Invalid code. Check it and try again.";busy=false;return}
+    if((d.left||0)<=0){$("#jnmsg").textContent="⚠️ This code has no uses left.";busy=false;return}
+    let e=(me.email||"").toLowerCase();
+    if(!window.claude){
+      if(!me.name){
+        const n=$("#jname").value;
+        if(!n.trim()){$("#jnmsg").textContent="Please enter your name first.";busy=false;return}
+        __saveLocalName(n);e=me.id;
+      } else e=me.id;
+    }
+    if(!e){$("#jnmsg").textContent="Your account has no email — ask for a direct invite.";busy=false;return}
+    await ref.update({left:(d.left||1)-1});
+    await db.collection("invites").doc(e).set({role:d.role,via:code,at:Date.now()});
+    log("join",{target:e,role:d.role,via:code});
+    $("#jcode").value="";$("#jnmsg").textContent="";
+    showJoinOk(d.role);
+  }catch(err){$("#jnmsg").textContent="Error — try again."}
+  busy=false;
+};
+function showJoinOk(role){
+  const h=$("#j-hi");h.textContent="✅ Welcome!";
+  $("#v-join .mu").textContent="";
+}
+
+/* ===== Tickets ===== */
+$("#mk").onclick=async()=>{
+  const name=$("#nm").value.trim(),email=$("#em").value.trim(),phone=$("#ph").value.trim(),ev=$("#ev").value.trim()||"Event";
+  if(!name||myRole()===0)return;
+  const id=newId(),at=Date.now(),t={id,name,email,phone,event:ev,used:false,created:at,createdBy:me.id||"owner"};
+  $("#mk").disabled=true;
+  try{await db.collection("tickets").doc(id).set(t);await log("create",{tid:id,ticket:name});$("#nm").value=$("#em").value=$("#ph").value="";$("#mkmsg").textContent="Created";openTicket(t)}
+  catch(e){$("#mkmsg").textContent="Error: "+(e.message||e.code||"failed")}
+  $("#mk").disabled=false;
+};
+
+function renderList(){
+  const sup=myRole()===1,mine=sup?tickets:tickets.filter(t=>t.createdBy===me.id);
+  $("#s-total").textContent=mine.length;$("#s-in").textContent=mine.filter(t=>t.used).length;
+  $("#lbl-t").textContent=sup?"Tickets":"Your tickets";
+  const box=$("#list");box.textContent="";
+  if(!mine.length){box.textContent="No tickets yet.";return}
+  for(const t of mine){
+    const row=T("div",null,"row "+(t.used?"u":"v"));
+    const n=T("div",null,"n");n.append(T("div",t.name),T("div",[t.email,t.phone].filter(Boolean).join(" · "),"sub"));
+    row.append(n,T("span",t.used?"Used":"Valid","tag"+(t.used?" u":"")));
+    const v=T("button","QR");v.onclick=()=>openTicket(t);row.append(v);
+    if(sup&&t.used){const u=T("button","Undo");u.onclick=async()=>{await db.collection("tickets").doc(t.id).update({used:false,usedAt:0,usedBy:""});log("undo",{tid:t.id,ticket:t.name})};row.append(u)}
+    if(sup){const d=T("button","Delete","del");let armed=0;d.onclick=async()=>{
+      if(!armed){armed=1;d.textContent="Sure?";setTimeout(()=>{armed=0;d.textContent="Delete"},3000);return}
+      await log("delete",{tid:t.id,ticket:t.name});await db.collection("tickets").doc(t.id).delete()};row.append(d)}
+    box.append(row);
+  }
+}
+
+const msg=t=>"Hi "+t.name+", your ticket for "+(t.event||"the event")+". Ticket code: "+t.id+". Show the QR code at the door.";
+function openTicket(t){
+  ct=t;
+  $("#tk-ev").textContent=t.event||"Event";$("#tk-name").textContent=t.name;$("#tk-id").textContent=t.id;$("#sendmsg").textContent="";
+  const st=$("#tk-st");st.className=t.used?"u":"v";st.textContent=t.used?"USED":"VALID";
+  const q=qrcode(0,"M");q.addData(t.id);q.make();$("#tk-qr").innerHTML=q.createSvgTag({cellSize:6,margin:2,scalable:true});
+  $("#b-wa").disabled=$("#b-sms").disabled=!t.phone;$("#b-em").disabled=!t.email;
+  $("#modal").classList.add("show");
+}
+const digits=p=>(p||"").replace(/\D/g,"");
+$("#b-wa").onclick=()=>openUrl("https://wa.me/"+digits(ct.phone)+"?text="+encodeURIComponent(msg(ct)));
+$("#b-sms").onclick=()=>openUrl("sms:+"+digits(ct.phone)+"?body="+encodeURIComponent(msg(ct)));
+$("#b-em").onclick=()=>openUrl("mailto:"+encodeURIComponent(ct.email)+"?subject="+encodeURIComponent("Your ticket: "+(ct.event||"Event"))+"&body="+encodeURIComponent(msg(ct)));
+$("#b-img").onclick=()=>{
+  const t=ct,q=qrcode(0,"M");q.addData(t.id);q.make();const img=new Image();
+  img.onload=()=>{const c=document.createElement("canvas");c.width=420;c.height=520;const x=c.getContext("2d");
+    x.fillStyle="#fff";x.fillRect(0,0,420,520);x.fillStyle="#111";x.textAlign="center";
+    x.font="bold 24px sans-serif";x.fillText(t.event||"Event",210,40);x.font="20px sans-serif";x.fillText(t.name,210,72);
+    x.imageSmoothingEnabled=false;x.drawImage(img,30,90,360,360);x.font="16px monospace";x.fillText(t.id,210,490);
+    c.toBlob(async b=>{const f=new File([b],"ticket-"+t.id+".png",{type:"image/png"});
+      try{if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:msg(t)});else $("#sendmsg").textContent="Image sharing is not supported here. Use Print / PDF."}catch(e){}})};
+  img.src=q.createDataURL(8,4);
+};
+$("#cl").onclick=()=>$("#modal").classList.remove("show");
+$("#pr").onclick=()=>window.print();
+
+/* ===== Scan / check-in ===== */
+async function checkIn(raw){
+  const id=String(raw).trim().toUpperCase().split("/").pop();
+  if(!id||busy||myRole()!==1)return;
+  busy=true;
+  try{
+    const ref=db.collection("tickets").doc(id);
+    const lease=await ref.acquire({holder:newId(),ttlMs:5000});
+    if(!lease.acquired){show("wait","Busy","Scan again in a moment");return}
+    const s=await ref.get();const d=s.exists?s.data():null;
+    if(!d||!d.name){show("na","Not found ⚠️","This code is not in the ticket list");return}
+    if(d.used){show("no","Invalid ✗ Already used",d.name+(d.usedAt?" · "+new Date(d.usedAt).toLocaleTimeString():""));return}
+    await ref.update({used:true,usedAt:Date.now(),usedBy:me.id||"owner"});
+    log("checkin",{tid:id,ticket:d.name});
+    show("ok","Valid ✓ Let in",d.name);
+  }catch(e){show("no","Error",e.message||e.code||"Try again")}
+  finally{busy=false}
+}
+$("#go").onclick=()=>{const v=$("#manual").value;$("#manual").value="";checkIn(v)};
+async function startCam(){
+  if(stream||myRole()!==1)return;
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+    const v=$("#vid");v.srcObject=stream;await v.play();$("#camnote").textContent="";loop()}
+  catch(e){stream=null;$("#camnote").textContent="Camera not available here. Use the code field, or open the page in your phone browser."}
+}
+function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}}
+const cv=document.createElement("canvas"),cx=cv.getContext("2d",{willReadFrequently:true});
+function loop(){
+  if(!stream)return;const v=$("#vid");
+  if(v.readyState>=2&&!busy){const w=v.videoWidth,h=v.videoHeight,sc=Math.min(1,640/w);
+    cv.width=w*sc;cv.height=h*sc;cx.drawImage(v,0,0,cv.width,cv.height);
+    const r=jsQR(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height);
+    if(r&&r.data&&(r.data!==lastCode||Date.now()-lastAt>3000)){lastCode=r.data;lastAt=Date.now();checkIn(r.data)}}
+  setTimeout(()=>requestAnimationFrame(loop),120);
+}
+
+/* ===== Team: codes & leaders ===== */
+$("#mkcode").onclick=async()=>{
+  if(!isCoder())return;
+  const role=$("#crole").value==="1"?1:2;
+  const uses=Math.max(1,Math.min(500,parseInt($("#cuses").value)||1));
+  const code=newId().slice(0,6);
+  $("#mkcode").disabled=true;
+  try{
+    await db.collection("codes").doc(code).set({code,role,uses,left:uses,at:Date.now(),by:me.id||"owner"});
+    log("code",{target:code,role});
+  }catch(e){}
+  $("#mkcode").disabled=false;
+};
+function renderCodes(){
+  const can=isCoder();
+  $("#codes-card").classList.toggle("hide",!can);
+  const box=$("#codes");box.textContent="";
+  const arr=Object.values(codes).sort((a,b)=>b.at-a.at);
+  if(!arr.length){box.append(T("div","No codes yet.","mu"));return}
+  arr.forEach(c=>{
+    const row=T("div",null,"row");
+    const n=T("div",null,"n");n.append(T("div",c.code,"code"),T("div",RN[c.role]+" · "+(c.left||0)+" of "+(c.uses||0)+" uses left","sub"));
+    row.append(n);
+    const cp=T("button","Copy");cp.onclick=async()=>{try{await navigator.clipboard.writeText(c.code);cp.textContent="Copied!";setTimeout(()=>cp.textContent="Copy",1500)}catch(e){cp.textContent=c.code}};
+    row.append(cp);
+    if(owner||c.by===(me.id||"owner")){
+      const d=T("button","Delete","del");
+      d.onclick=async()=>{await db.collection("codes").doc(c.code).delete();log("uncode",{target:c.code})};
+      row.append(d);
+    }
+    box.append(row);
+  });
+}
+$("#lead-add").onclick=async()=>{
+  if(!owner)return;
+  const e=$("#lead-em").value.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e))return;
+  await db.collection("leaders").doc(e).set({email:e,at:Date.now(),by:me.id||"owner"});
+  log("lead",{target:e});$("#lead-em").value="";
+};
+function renderLeaders(){
+  $("#leaders-card").classList.toggle("hide",!owner);
+  if(!owner)return;
+  const box=$("#leaders");box.textContent="";
+  const arr=Object.entries(leaders);
+  if(!arr.length){box.append(T("div","No leaders yet.","mu"));return}
+  arr.forEach(([email])=>{
+    const row=T("div",null,"row");row.append(T("div",email,"n"));
+    const d=T("button","Remove");d.onclick=async()=>{await db.collection("leaders").doc(email).delete();log("unlead",{target:email})};
+    row.append(d);box.append(row);
+  });
+}
+
+async function setRole(id,role){
+  await db.collection("roles").doc(id).set({role,at:Date.now(),by:me.id||"owner"});
+  log("role",{target:id,role});$("#q").value="";$("#found").textContent="";
+}
+async function delRole(id){await db.collection("roles").doc(id).delete();log("unrole",{target:id})}
+let qt=0;
+$("#q").oninput=()=>{clearTimeout(qt);qt=setTimeout(async()=>{
+  const q=$("#q").value.trim(),box=$("#found");box.textContent="";if(q.length<2||!user)return;
+  let rs=[];try{rs=await user.search(q)}catch(e){}
+  rs=rs.filter(p=>p.id!==me.id);
+  if(!rs.length){box.append(T("div","No one found","mu"));return}
+  rs.forEach(p=>{names[p.id]=p.name||"Someone";const row=T("div",null,"row");row.append(T("div",p.name||"Someone","n"));
+    const a=T("button","Admin");a.onclick=()=>setRole(p.id,2);row.append(a);
+    if(owner||isCoder()){const s=T("button","Supervisor");s.onclick=()=>setRole(p.id,1);row.append(s)}
+    box.append(row)})},300)};
+function renderTeam(){
+  renderCodes();renderLeaders();
+  const box=$("#team");box.textContent="";
+  const rows=[...Object.keys(roles).map(id=>({k:"r",id,role:roles[id].role,label:who(id)})),...Object.keys(invites).map(id=>({k:"i",id,role:invites[id].role,label:id}))];
+  if(!rows.length){box.textContent="No members yet.";return}
+  rows.forEach(r=>{const row=T("div",null,"row");row.append(T("div",r.label,"n"),T("span",RN[r.role],"tag"));
+    if(owner||r.role===2){const b=T("button","Remove");b.onclick=()=>r.k==="r"?delRole(r.id):delInvite(r.id);row.append(b)}box.append(row)});
+}
+function delInvite(e){db.collection("invites").doc(e).delete();log("unrole",{target:e})}
+function renderLogs(){
+  const box=$("#logs");box.textContent="";if(!logs.length){box.textContent="No activity yet.";return}
+  const cnt={};allLogs.forEach(l=>{if(l.type==="create")cnt[l.by]=(cnt[l.by]||0)+1});
+  box.append(T("b","Tickets created"));
+  Object.keys(cnt).forEach(k=>box.append(T("div",who(k)+": "+cnt[k],"lg")));
+  box.append(T("b","Activity","lg"));
+  const A={create:"created ticket for",delete:"deleted ticket of",checkin:"checked in",undo:"reset check-in of"};
+  logs.forEach(l=>{let s;
+    if(l.type==="role")s=who(l.by)+" gave "+RN[l.role]+" role to "+who(l.target);
+    else if(l.type==="unrole")s=who(l.by)+" removed the role of "+who(l.target);
+    else if(l.type==="join")s=who(l.target)+" joined as "+RN[l.role]+" with code "+(l.via||"");
+    else if(l.type==="code")s=who(l.by)+" created a "+RN[l.role]+" code "+(l.target||"");
+    else if(l.type==="uncode")s=who(l.by)+" deleted code "+(l.target||"");
+    else if(l.type==="lead")s=who(l.by)+" made "+who(l.target)+" a leader";
+    else if(l.type==="unlead")s=who(l.by)+" removed leader "+who(l.target);
+    else s=who(l.by)+" "+(A[l.type]||l.type)+" "+(l.ticket||"");
+    const d=T("div",null,"lg");d.append(T("div",s),T("div",new Date(l.at).toLocaleString(),"sub"));box.append(d)});
+}
+
+/* ===== Standalone local database fallback (no Claude required) ===== */
+function __localDB(){
+  const KEY='etickets_db_v1';
+  const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}};
+  const write=d=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
+  const ls={};
+  const notify=n=>{(ls[n]||[]).forEach(f=>{try{f({docs:mkDocs(n)})}catch(e){}})};
+  const mkDocs=n=>{const d=read()[n]||{};return Object.keys(d).map(id=>({id,data:()=>d[id]}))};
+  const self={
+    collection(n){
+      return{
+        onSnapshot(cb){(ls[n]=ls[n]||[]).push(cb);cb({docs:mkDocs(n)});return()=>{}},
+        doc(id){
+          return{
+            async get(){const d=read()[n]||{};return{exists:!!d[id],data:()=>d[id]}},
+            async set(v){const a=read();(a[n]=a[n]||{})[id]=v;write(a);notify(n)},
+            async update(v){const a=read();(a[n]=a[n]||{})[id]=Object.assign({},(a[n]||{})[id],v);write(a);notify(n)},
+            async delete(){const a=read();if(a[n])delete a[n][id];write(a);notify(n)},
+            async acquire(o){const a=read();const lk=a.__locks=a.__locks||{};const k=n+'/'+id;const now=Date.now();
+              if(lk[k]&&lk[k]>now)return{acquired:false};
+              lk[k]=now+((o&&o.ttlMs)||5000);write(a);return{acquired:true}}
+          }
+        }
+      }
+    }
+  };
+  return self;
+}
+const __localUser={
+  async isOwner(){return !localStorage.getItem('etickets_local_visitor')},   /* first device = owner */
+  async me(){
+    let u=null;
+    try{u=JSON.parse(localStorage.getItem('etickets_local_visitor'))}catch(e){}
+    if(!u){
+      const a="abcdefghijklmnopqrstuvwxyz0123456789",b=new Uint8Array(8);
+      crypto.getRandomValues(b);
+      u={id:"u_"+Array.from(b,x=>a[x%a.length]).join(""),name:"",email:""};
+      localStorage.setItem('etickets_local_visitor',JSON.stringify(u));
+    }
+    return u;
+  },
+  async profiles(ids){return ids.map(id=>({id:id,name:(JSON.parse(localStorage.getItem('etickets_names')||'{}'))[id]||"Member"}))},
+  async search(q){
+    const all=JSON.parse(localStorage.getItem('etickets_names')||'{}');
+    return Object.keys(all).filter(id=>all[id].toLowerCase().includes(q.toLowerCase())).map(id=>({id:id,name:all[id]}));
+  }
+};
+function __saveLocalName(name){
+  name=(name||"").trim();if(!me||!name)return;
+  me.name=name;
+  localStorage.setItem('etickets_local_visitor',JSON.stringify(me));
+  const all=JSON.parse(localStorage.getItem('etickets_names')||'{}');all[me.id]=name;
+  localStorage.setItem('etickets_names',JSON.stringify(all));
+}
+function __resetLocalData(){localStorage.removeItem('etickets_db_v1');location.reload()}
+
+init();
+</script></body></html>
